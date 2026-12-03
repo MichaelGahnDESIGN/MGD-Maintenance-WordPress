@@ -32,6 +32,8 @@ jobs:
         run: php tests/background-legal.php
       - name: Effekte ruhig, kein Flackern
         run: node tests/effects-bewegung.cjs
+      - name: Farbregel
+        run: php tests/farben.php
       - name: JavaScript-Syntax
         run: |
           node --check mg-maintenance-studio/assets/admin.js

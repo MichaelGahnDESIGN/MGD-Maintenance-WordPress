@@ -53,7 +53,7 @@ Ein Countdown ist nur eine Anzeige. Er beendet den Wartungsmodus nicht automatis
 
 ## Vier Vorlagen und vier Seitenlayouts
 
-**Elegant Gold** verwendet eine großzügige redaktionelle Ansicht. **Minimalistisch Hell** zentriert die Mitteilung. **Ruhiges Atelier** teilt Text und Zusatzinformationen in zwei Bereiche. **Nachtstudio** stellt die Botschaft wie ein dunkles Poster dar. Jede Vorlage lässt sich mit Farben, Logo, Hintergrund und Abständen weiter gestalten.
+**Elegant Dunkel** verwendet eine großzügige redaktionelle Ansicht. **Minimalistisch Hell** zentriert die Mitteilung. **Ruhiges Atelier** teilt Text und Zusatzinformationen in zwei Bereiche. **Nachtstudio** stellt die Botschaft wie ein dunkles Poster dar. Jede Vorlage lässt sich mit Farben, Logo, Hintergrund und Abständen weiter gestalten.
 
 Vorlagen ändern Designwerte im Formular. Eigene Texte und Freigaben bleiben erhalten. Bilder und Schriften müssen aus der lokalen Mediathek und vom selben Ursprung wie die Website stammen. Das Plugin schaltet keine zusätzlichen Upload-Dateitypen frei.
 

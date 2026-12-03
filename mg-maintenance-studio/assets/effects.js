@@ -72,7 +72,7 @@
     last = now;
     const type = canvas.dataset.effect;
     const text = rgb(css("--text", "#ffffff"));
-    const accent = rgb(css("--accent", "#ffd27a"));
+    const accent = rgb(css("--accent", "#ff6b6e"));
     ctx.clearRect(0, 0, width, height);
     for (let i = 0; i < items.length; i++) {
       const p = items[i];

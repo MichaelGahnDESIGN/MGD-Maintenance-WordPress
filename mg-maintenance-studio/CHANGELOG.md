@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [Unveröffentlicht]
+
+- Farben nur noch Schwarz, Weiß und Rot: Verwaltung, Vorlagen, Fehlerseiten und Icon. „Elegant Gold“ heißt jetzt „Elegant Dunkel“. Eigene gespeicherte Farben bleiben unverändert.
+
 ## [2.1.3] - 2026-11-26
 
 - MGD Tools: Plugins an- und abschalten, Lizenz je Plugin.

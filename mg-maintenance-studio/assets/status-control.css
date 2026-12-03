@@ -11,7 +11,7 @@
   padding: 7px 10px 7px 13px;
   border: 1px solid #ffffff42;
   border-radius: 12px;
-  background: var(--mgms-control-background, #2d423a);
+  background: var(--mgms-control-background, #17181b);
   box-shadow: 0 8px 24px #0000002e;
   cursor: pointer;
 }
@@ -30,7 +30,7 @@
   inline-size: 36px;
   block-size: 21px;
   border-radius: 999px;
-  background: #9ba7a0;
+  background: #8a8d94;
   transition: background .18s ease;
 }
 .mgms-status-switch::after {
@@ -43,13 +43,13 @@
   transition: transform .18s ease;
 }
 .mgms-status-control input:checked + .mgms-status-switch {
-  background: #4eae78;
+  background: #ce1517;
 }
 .mgms-status-control input:checked + .mgms-status-switch::after {
   transform: translateX(15px);
 }
 .mgms-status-control input:focus-visible + .mgms-status-switch {
-  outline: 3px solid #2271b1;
+  outline: 3px solid #ce1517;
   outline-offset: 3px;
 }
 .mgms-status-control.is-saving label {

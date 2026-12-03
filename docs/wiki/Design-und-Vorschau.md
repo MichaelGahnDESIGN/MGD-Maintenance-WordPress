@@ -7,7 +7,7 @@
 | Vorlage | Charakter |
 |---|---|
 | Ruhiges Atelier | Naturtöne und geteilte Ansicht mit zwei Bereichen |
-| Elegant Gold | Heller redaktioneller Aufbau mit goldenen Akzenten |
+| Elegant Dunkel | Vollbild mit dunklem Grund und roten Akzenten |
 | Minimalistisch Hell | Zentrierte, reduzierte Gestaltung mit Systemschrift |
 | Nachtstudio | Dunkles Poster mit prägnanter Mitteilung |
 

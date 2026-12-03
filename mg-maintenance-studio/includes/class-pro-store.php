@@ -66,7 +66,7 @@ final class Pro_Store {
 		}
 		// nur beim Rückfall, eigene Free-Farben fassen wir nie an
 		if ( self::contrast( $s['background'], $s['text'] ) < 4.5 ) {
-			$s['text'] = self::contrast( $s['background'], '#f7f3ec' ) >= self::contrast( $s['background'], '#1c1a17' ) ? '#f7f3ec' : '#1c1a17';
+			$s['text'] = self::contrast( $s['background'], '#f5f5f6' ) >= self::contrast( $s['background'], '#17181b' ) ? '#f5f5f6' : '#17181b';
 		}
 		// Kasten passt nicht mehr zum Text > Kasten leicht aus dem Hintergrund ableiten
 		if ( sanitize_hex_color( $s['card'] ?? '' ) && self::contrast( $s['card'], $s['text'] ) < 4.5 ) {

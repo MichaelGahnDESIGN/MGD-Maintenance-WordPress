@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [Unveröffentlicht]
+
+- Farben nur noch Schwarz, Weiß und Rot: Verwaltung, Vorlagen, Fehlerseiten und Icon. „Elegant Gold“ heißt jetzt „Elegant Dunkel“. Eigene gespeicherte Farben bleiben unverändert.
+
 ## [2.5.1] - 2026-12-03
 
 - Eigene Primärfarbe aus MGD Tools jetzt auch auf Knöpfen, Schildern und Links, im Dunkel-Modus automatisch gut lesbar.

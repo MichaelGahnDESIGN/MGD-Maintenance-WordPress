@@ -10,8 +10,8 @@ final class Error_Pages {
 
 	public static function defaults(): array {
 		return array(
-			'404' => array( 'enabled' => false, 'template' => 'clean', 'title' => 'Diese Seite gibt es nicht mehr.', 'message' => 'Vielleicht wurde die Adresse geändert. Über die Suche oder die Startseite finden Sie weiter.', 'button' => 'Zur Startseite', 'search' => true, 'background' => '#f7f5f1', 'accent' => '#244e43', 'text' => '#202a28' ),
-			'403' => array( 'enabled' => false, 'template' => 'clean', 'title' => 'Zugriff nicht möglich.', 'message' => 'Für diese Seite fehlt Ihnen die Berechtigung.', 'button' => 'Zur Startseite', 'search' => false, 'background' => '#f7f5f1', 'accent' => '#244e43', 'text' => '#202a28' ),
+			'404' => array( 'enabled' => false, 'template' => 'clean', 'title' => 'Diese Seite gibt es nicht mehr.', 'message' => 'Vielleicht wurde die Adresse geändert. Über die Suche oder die Startseite finden Sie weiter.', 'button' => 'Zur Startseite', 'search' => true, 'background' => '#f6f6f7', 'accent' => '#ce1517', 'text' => '#17181b' ),
+			'403' => array( 'enabled' => false, 'template' => 'clean', 'title' => 'Zugriff nicht möglich.', 'message' => 'Für diese Seite fehlt Ihnen die Berechtigung.', 'button' => 'Zur Startseite', 'search' => false, 'background' => '#f6f6f7', 'accent' => '#ce1517', 'text' => '#17181b' ),
 		);
 	}
 

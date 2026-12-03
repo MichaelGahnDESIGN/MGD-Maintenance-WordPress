@@ -1,8 +1,9 @@
 # Änderungsprotokoll
 
-## [Unveröffentlicht]
+## [2.5.2] - 2026-12-03
 
-- Farben nur noch Schwarz, Weiß und Rot: Verwaltung, Vorlagen, Fehlerseiten und Icon. „Elegant Gold“ heißt jetzt „Elegant Dunkel“. Eigene gespeicherte Farben bleiben unverändert.
+- Fehler behoben: Die Suche auf der 404-Seite ging beim Speichern verloren und der 404-Block hieß in der Verwaltung „Kein Zugriff“.
+- Farben nur noch Schwarz, Weiß und Rot (Verwaltung, Vorlagen, Fehlerseiten, Icon; Elegant Gold heißt jetzt Elegant Dunkel). Einheitlicher MGD-Seitenkopf mit Hell/Dunkel.
 
 ## [2.5.1] - 2026-12-03
 

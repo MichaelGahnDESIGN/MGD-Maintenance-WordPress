@@ -30,6 +30,7 @@ $defaults = MGMS\Error_Pages::defaults();
 check( ! $defaults['404']['enabled'] && ! $defaults['403']['enabled'], 'Beide Fehlerseiten initial aus' );
 $valid = MGMS\Error_Pages::sanitize( $defaults );
 check( is_array( $valid ), 'Standardwerte gültig' );
+check( true === $valid['404']['search'] && false === $valid['403']['search'], 'Suche bleibt beim Speichern der 404-Seite an' );
 $bad = $defaults;
 $bad['404']['template'] = 'template/../../';
 check( $bad && MGMS\Error_Pages::sanitize( $bad ) instanceof WP_Error, 'Unbekannte Vorlage abgewiesen' );

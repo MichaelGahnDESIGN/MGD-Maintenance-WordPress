@@ -4,8 +4,8 @@ namespace MGMS;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 ?>
-<div class="wrap mgms-admin" data-initial-panel="<?php echo (int) $initial_panel; ?>">
-<header class="studio-header"><div class="studio-brand"><img src="<?php echo esc_url( MGMS_URL . 'assets/icon.svg' ); ?>" width="56" height="56" alt=""><div><h1>MGD Maintenance Studio</h1><p>Michael Gahn DESIGN <span aria-hidden="true">·</span> Version <?php echo esc_html( MGMS_VERSION ); ?></p></div></div><?php Admin::status_switch( $page_slug, $enabled ); ?></header>
+<div class="mgms-admin" data-initial-panel="<?php echo (int) $initial_panel; ?>">
+<div class="mgms-toolbar"><?php Admin::status_switch( $page_slug, $enabled ); ?></div>
 <p class="mgms-editor-breadcrumb"><a href="<?php echo esc_url( Admin::url() ); ?>">Übersicht</a><span aria-hidden="true">/</span><span>Editor</span></p>
 <?php
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Feste Meldungsauswahl ohne Zustandsänderung.

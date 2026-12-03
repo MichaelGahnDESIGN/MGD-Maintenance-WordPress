@@ -3,8 +3,8 @@ namespace MGMS;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 ?>
-<div class="wrap mgms-admin mgms-errors-admin">
-<header class="studio-header"><div class="studio-brand"><img src="<?php echo esc_url( MGMS_URL . 'assets/icon.svg' ); ?>" width="56" height="56" alt=""><div><h1>Fehlerseiten</h1><p>Maintenance Studio <span aria-hidden="true">·</span> 404 und 403 getrennt gestalten</p></div></div><div class="mgms-header-actions"><?php Admin::status_switch( 'mgms-error-pages', $enabled ); ?><a class="button" href="<?php echo esc_url( Admin::url() ); ?>">Zur Übersicht</a></div></header>
+<div class="mgms-admin mgms-errors-admin">
+<div class="mgms-toolbar"><?php Admin::status_switch( 'mgms-error-pages', $enabled ); ?></div>
 <?php
 // Feste Meldungen, keine Zustandsänderung durch die URL.
 $notice = sanitize_key( wp_unslash( $_GET['mgms_notice'] ?? '' ) );
@@ -14,6 +14,7 @@ if ( in_array( $notice, array( 'saved', 'published' ), true ) ) :
 <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 <?php wp_nonce_field( 'mgms_error_save' ); ?><input type="hidden" name="action" value="mgms_error_save"><input type="hidden" name="revision" value="<?php echo esc_attr( Error_Pages_Admin::revision() ); ?>">
 <?php foreach ( $settings as $code => $row ) :
+	$code   = (string) $code;
 	$prefix = 'settings[' . $code . ']';
 	$preview = wp_nonce_url( add_query_arg( array( 'action' => 'mgms_error_preview', 'code' => $code ), admin_url( 'admin-post.php' ) ), 'mgms_error_preview' );
 	?>

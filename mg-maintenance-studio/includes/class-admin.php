@@ -54,7 +54,7 @@ final class Admin {
 			wp_die( 'Keine Berechtigung.', '', array( 'response' => 403 ) );
 		}
 		$view = self::view();
-		echo '<div class="wrap mgms-tools-tabs"><nav class="nav-tab-wrapper" aria-label="Bereiche von Maintenance">';
+		echo '<div class="mgms-tools-tabs"><nav class="nav-tab-wrapper" aria-label="Bereiche von Maintenance">';
 		foreach ( self::VIEWS as $key => $label ) {
 			echo '<a class="nav-tab' . ( $key === $view ? ' nav-tab-active' : '' ) . '" href="' . esc_url( self::url( $key ) ) . '"' . ( $key === $view ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}

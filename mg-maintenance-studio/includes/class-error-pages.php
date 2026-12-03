@@ -35,7 +35,9 @@ final class Error_Pages {
 		$result = self::defaults();
 		$errors = new \WP_Error();
 		foreach ( $result as $code => $defaults ) {
-			$row = $input[ $code ] ?? array();
+			// PHP macht aus '404' eine Zahl > zurück zu Text, sonst geht die Suche verloren
+			$code = (string) $code;
+			$row  = $input[ $code ] ?? array();
 			if ( ! is_array( $row ) ) {
 				$errors->add( $code, 'Ungültige Einstellungen für ' . $code . '.' );
 				continue;

@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [2.5.3] - 2026-12-03
+
+- Baukasten 1.22.3: Link-Knöpfe anderer MGD-Plugins bleiben lesbar, Einstellungsseiten lassen sich nicht mehr seitlich schieben.
+
 ## [2.5.2] - 2026-12-03
 
 - Fehler behoben: Die Suche auf der 404-Seite ging beim Speichern verloren und der 404-Block hieß in der Verwaltung „Kein Zugriff“.

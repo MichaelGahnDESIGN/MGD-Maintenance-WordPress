@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [2.5.3] - 2026-12-03
+
+- Link-Knöpfe anderer MGD-Plugins bleiben lesbar. Einstellungsseiten lassen sich nicht mehr seitlich schieben.
+
 ## [2.5.2] - 2026-12-03
 
 - Farben nur noch Schwarz, Weiß und Rot (Elegant Gold heißt jetzt Elegant Dunkel). Einheitlicher MGD-Seitenkopf mit Hell/Dunkel.

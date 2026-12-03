@@ -2,7 +2,7 @@
 
 ## [2.5.3] - 2026-12-03
 
-- Baukasten 1.22.3: Link-Knöpfe anderer MGD-Plugins bleiben lesbar, Einstellungsseiten lassen sich nicht mehr seitlich schieben.
+- Baukasten 1.22.5: Link-Knöpfe anderer MGD-Plugins bleiben lesbar, Einstellungsseiten lassen sich nicht mehr seitlich schieben.
 
 ## [2.5.2] - 2026-12-03
 

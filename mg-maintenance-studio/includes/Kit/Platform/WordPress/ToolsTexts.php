@@ -101,5 +101,11 @@ final class ToolsTexts
     public const ACC_OFFLINE = \Mgd\Maintenance\Kit\Account\AccountTexts::OFFLINE;
     public const ACC_FAIL = \Mgd\Maintenance\Kit\Account\AccountTexts::FAIL;
     public const ACC_VERIFY_FAIL = \Mgd\Maintenance\Kit\Account\AccountTexts::VERIFY_FAIL;
+    public const ACC_PILL_CONNECTED = \Mgd\Maintenance\Kit\Account\AccountTexts::PILL_CONNECTED;
+    public const ACC_PILL_OPEN = \Mgd\Maintenance\Kit\Account\AccountTexts::PILL_OPEN;
+    public const ACC_PILL_NONE = \Mgd\Maintenance\Kit\Account\AccountTexts::PILL_NONE;
+    public const ACC_PILL_OFF = \Mgd\Maintenance\Kit\Account\AccountTexts::PILL_OFF;
+    public const ACC_LEAD_CONNECTED = \Mgd\Maintenance\Kit\Account\AccountTexts::LEAD_CONNECTED;
+    public const ACC_WAIT = \Mgd\Maintenance\Kit\Account\AccountTexts::WAIT;
     public const RETRY = 'Das hat nicht geklappt. Bitte lade die Seite neu und versuche es noch einmal.';
 }

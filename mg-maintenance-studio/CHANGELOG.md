@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## [2.5.4] - 2026-12-07
+
+- Neuer Knopf „Pro buchen“ unter MGD Tools > Lizenz.
+- Neuer Baukasten 1.22.7.
+
 ## [2.5.3] - 2026-12-03
 
 - Link-Knöpfe anderer MGD-Plugins bleiben lesbar. Einstellungsseiten lassen sich nicht mehr seitlich schieben.

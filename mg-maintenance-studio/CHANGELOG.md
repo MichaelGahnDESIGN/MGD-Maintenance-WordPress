@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## [2.5.5] - 2026-12-12
+
+- Neuer Kasten "MGD Tools" unter Dashboard > Aktualisierungen: nach MGD-Updates suchen und die Seite mit einem Klick im Lizenzsystem eintragen (Baukasten 1.23.0).
+- Der Kasten zeigt, ob die Domain bestätigt ist und welche privaten Produkte noch keine Freigabe haben.
+- Aufräumarbeiten.
+
 ## [2.5.4] - 2026-12-07
 
 - Neuer Knopf „Pro buchen“ unter MGD Tools > Lizenz.

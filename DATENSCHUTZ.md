@@ -1,0 +1,86 @@
+# Datenschutz: MGD Maintenance Studio für WordPress
+
+**Entwurf, bitte anwaltlich prüfen lassen.**
+
+Stand: Code vom 13.12.2026 (eingebauter MGD-Baukasten 1.26.1).
+Hier steht nur, was im Programmcode zu sehen ist. Was die Server der Gegenseite mit den Daten machen, ist nicht geprüft.
+
+Ausführlicher zu den Funktionen des Plugins: [docs/DATENSCHUTZ.md](mg-maintenance-studio/docs/DATENSCHUTZ.md) und [Wiki: Daten und externe Verbindungen](docs/wiki/Datenschutz.md).
+
+**Wichtig:** In diesen beiden Texten stehen Aussagen, die nicht mehr zum Code passen:
+- "keine Telemetrie": Der Code meldet die Installation an `theme.michael-gahn.de`, voreingestellt eingeschaltet.
+- "GitHub-Prüfung erst nach Einschalten" über `api.github.com`: Updates laufen jetzt über den Baukasten (Abschnitt 4).
+
+## 1. Kurz gesagt
+
+- Das Plugin zeigt Wartungs- und Fehlerseiten. Die Besucher-IP wird nur zum Vergleich mit deinen Freigaben benutzt und nicht gespeichert.
+- Keine eigenen Cookies, keine fremden Schriften oder Skripte.
+- Verwaltung: Verbindungen zu `theme.michael-gahn.de` (Meldung, Updates, bei Lizenzschlüssel auch Lizenzprüfung und Pro-Inhalte).
+
+## 2. Website-Besucher
+
+- Die IP-Adresse wird im Arbeitsspeicher mit den freigegebenen Adressen verglichen. `X-Forwarded-For` zählt nur bei Proxys, die du als vertrauenswürdig einträgst.
+- Server, Hoster oder andere Plugins können unabhängig davon protokollieren (nicht geprüft).
+- Links auf der Seite (z. B. zu sozialen Netzwerken) öffnen fremde Seiten erst beim Klick.
+
+## 3. Was gespeichert wird
+
+| Ort | Inhalt | Beim Löschen des Plugins |
+|---|---|---|
+| Optionen `mgms_draft`, `mgms_published`, `mgms_previous_...`, `mgms_error_...`, `mgms_enabled` | Texte, Gestaltung, Kontaktangaben, Rechtstexte, Rollen, IP-Freigaben | bleiben, außer du hast vorher die Löschoption gesetzt |
+| Benutzer-Feld `mgms_preview` | Prüfwerte für die geschützte Vorschau | wird gelöscht |
+| Option `mgms_pro` und Ordner `uploads/mgms-pro-...` | geladene Pro-Inhalte | wird gelöscht |
+| Mediathek | Bilder und Schriften | bleiben stehen |
+
+## 4. Eingebauter MGD-Baukasten (gilt für die Verwaltung)
+
+### 4.1 Verbindungen
+
+Bei jeder Verbindung sieht die Gegenseite technisch die IP-Adresse deines Webservers.
+
+| Wann | Ziel | Was wird gesendet |
+|---|---|---|
+| Meldung der Installation und Update-Prüfung. Eingeschaltet, solange du sie nicht abschaltest. Höchstens einmal am Tag im Verwaltungsbereich, außerdem bei der Update-Suche | `https://theme.michael-gahn.de/api/v1/updates/mgd-maintenance-wordpress.json` | zufällige Installations-ID, Plattform (`wordpress`), Domain der Website, Plugin-Version, nach der ersten Meldung ein Installations-Schlüssel, Kennung `MGDInstallClient` |
+| Update-Prüfung bei abgeschalteter Meldung oder bei Ausfall | `https://theme.michael-gahn.de/plugin-updates/mgd-maintenance-wordpress.json` | keine Angaben zur Website, nur die Kennung des Programms |
+| Meldung abschalten oder Plugin löschen | `https://theme.michael-gahn.de/api/v1/installs` | Löschauftrag mit Produktname, Installations-ID und Schlüssel |
+| Lizenzprüfung (nur wenn ein Lizenzschlüssel gespeichert ist; Ergebnis höchstens 24 Stunden gemerkt) | `https://theme.michael-gahn.de/api/license/verify` | Lizenzschlüssel, Domain |
+| Pro-Inhalte laden (nur mit gültiger Pro-Lizenz; täglich und bei Bedarf im Verwaltungsbereich) | `https://theme.michael-gahn.de/api/pro-content/...` | Lizenzschlüssel, Domain, Plugin-Version |
+| Update installieren | `github.com` (Release-Datei, ggf. Weiterleitung zum GitHub-Dateiserver) | Standard-Kennung von WordPress (enthält üblicherweise WordPress-Version und Adresse der Website) |
+| Liste "Weitere Plugins" (MGD Tools, Zwischenspeicher 15 Minuten) | `https://theme.michael-gahn.de/api/v1/recommendations/wordpress.json` | keine Angaben zur Website, nur Kennung `MGDKit` mit Plattform |
+| Bilder zur Liste | `https://theme.michael-gahn.de/uploads/catalog/` | Dein Server holt die Bilder und speichert Kopien. Der Browser lädt nur diese Kopien. Standard-Kennung von WordPress |
+| Klick auf "Installieren" in der Liste | `https://theme.michael-gahn.de/api/v1/updates/<produkt>.json`, danach `github.com` | Standard-Kennung von WordPress |
+| Konto-Status. Nur wenn schon ein Installations-Schlüssel da ist, beim Öffnen von MGD Tools bzw. der Update-Seite | `https://theme.michael-gahn.de/api/connect/status` | Produktname, Installations-ID, Schlüssel |
+| Konto verbinden oder trennen (nur auf Klick) | `https://theme.michael-gahn.de/api/connect/...`, danach öffnet sich `theme.michael-gahn.de/app/verbinden` im Browser | Produktname, Installations-ID, Schlüssel, Einmal-Code. Zum Nachweis der Domain ruft die Gegenseite kurz deine Website auf |
+
+Die Meldung schaltest du unter MGD Tools mit dem Schalter "Installation bei Michael Gahn DESIGN melden" ab.
+Laut Kommentar im Code werden Einträge auf dem Server nach 12 Monaten ohne Meldung gelöscht (nicht geprüft).
+
+### 4.2 Speicherung in deiner WordPress-Datenbank
+
+| Ort | Inhalt | Beim Löschen des Plugins |
+|---|---|---|
+| `mgd_install_mgd_maintenance_wordpress` | Schalter, Installations-ID, Schlüssel, Zeit der letzten Meldung | wird gelöscht |
+| `mgd_kit_upd_ok_...`, `mgd_kit_upd_fail_...`, `mgd_kit_ver_...`, `mgd_kit_cleanup_...`, `mgd_kit_rec_...`, `mgd_kit_lic_...` | Zeitpunkte, Versionsstand, Zwischenspeicher, alter Lizenzschlüssel | wird gelöscht |
+| kurzlebige Zwischenspeicher (Transients) | Update-Daten, Hinweise, Konto-Status (10 Minuten), Prüfwort (5 Minuten) | laufen von selbst ab |
+| `mgd_kit_config_snaps_mgd_maintenance_wordpress` | Sicherungsstände der Einstellungen | bleibt stehen |
+| `mgd_tools_license` | Lizenzschlüssel (gemeinsam für alle MGD-Plugins) | bleibt stehen |
+| `mgd_tools_accent`, `mgd_tools_colors`, `mgd_tools_moved_seen` | gemeinsame Einstellungen aller MGD-Plugins | bleibt stehen |
+| Benutzer-Felder `mgd_tools_colors_recent`, `mgd_tools_notice_hidden` | zuletzt benutzte Farben, Zeitpunkt "Hinweis ausgeblendet" | bleibt stehen |
+| Ordner `uploads/mgd-kit-catalog` | Kopien der Katalog-Bilder | bleibt stehen (alte Bilder werden nach 14 Tagen aufgeräumt) |
+
+## 5. Cookies und Browser-Speicher
+
+- Website-Besucher: keine eigenen Cookies, kein Browser-Speicher durch dieses Plugin. Die WordPress-Anmeldung nutzt ihre üblichen Cookies.
+- Nur im Verwaltungsbereich: `localStorage` mit dem Eintrag `mgd-mode` (helle oder dunkle Ansicht), als Ersatz auch `mgd-color` (Farbwahl).
+
+## 6. Nicht geprüft
+
+- Speicherdauer und Verwendung der Daten auf `theme.michael-gahn.de` und bei GitHub.
+- Ob ein Vertrag zur Auftragsverarbeitung nötig ist.
+
+## 7. Textbaustein für deine Datenschutzerklärung
+
+> **Wartungs- und Fehlerseiten**
+> Verantwortlich: [Name und Anschrift]
+> Während Wartungsarbeiten zeigt unsere Website eine Hinweisseite. Dabei wird deine IP-Adresse kurz verarbeitet, um freigegebene Zugriffe zu erkennen. Sie wird dafür nicht gespeichert. Protokolle unseres Hosters sind davon unabhängig.
+> Rechtsgrundlage: [bitte prüfen lassen, zum Beispiel Art. 6 Abs. 1 Buchst. f DSGVO].

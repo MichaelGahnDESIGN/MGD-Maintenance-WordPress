@@ -3,7 +3,7 @@
  * Plugin Name: MGD Maintenance Studio
  * Plugin URI: https://theme.michael-gahn.de/plugins/plugin-maintenance-wordpress
  * Description: Lokaler Design-Editor für einen bewussten, barrierearmen Wartungsmodus.
- * Version: 2.5.7
+ * Version: 2.5.8
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Michael Gahn DESIGN
@@ -16,7 +16,7 @@ namespace MGMS;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
-define( 'MGMS_VERSION', '2.5.7' );
+define( 'MGMS_VERSION', '2.5.8' );
 define( 'MGMS_FILE', __FILE__ );
 define( 'MGMS_DIR', __DIR__ . '/' );
 define( 'MGMS_URL', plugin_dir_url( __FILE__ ) );
@@ -73,4 +73,21 @@ Setup::tools(
 		'license'  => true,
 		'pro'      => array( 'mgd-maintenance-pro' => 'Maintenance Pro' ),
 	)
+);
+
+// Konfig sichern (Export/Import/Snapshots) unter MGD Tools - Katalog > config/optionen.json
+// Import landet im ENTWURF, live erst nach "Veröffentlichen"
+Setup::config(
+	'mgd-maintenance-wordpress',
+	'MGD Maintenance Studio',
+	'wordpress',
+	MGMS_VERSION,
+	MGMS_DIR . 'config/optionen.json',
+	Settings::DRAFT,
+	static function ( string $recht ): bool {
+		return Pro_Sync::license()->allows( $recht );
+	},
+	static function ( array $werte ): ?array {
+		return Settings::import_clean( $werte );
+	}
 );

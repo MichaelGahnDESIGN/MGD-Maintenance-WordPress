@@ -5,7 +5,13 @@
 
 ![Plugin prüfen](https://github.com/MichaelGahnDESIGN/MGD-Maintenance-WordPress/actions/workflows/check.yml/badge.svg)
 
-**WordPress ab 6.5 · PHP ab 8.1 · Version 2.5.7 · Deutsch · GPL-2.0-or-later**
+**WordPress ab 6.5 · PHP ab 8.1 · Version 2.5.8 · Deutsch · GPL-2.0-or-later**
+
+## Neu in 2.5.8
+
+- Neue Seite **MGD Tools > Konfiguration**: Design und Texte deiner Wartungsseite als Datei sichern und wieder einspielen.
+- Eingespielt wird in den **Entwurf**. Live wird es erst, wenn du im Editor auf "Veröffentlichen" klickst.
+- Nicht in der Datei: Zugangsregeln (IP-Adressen, Rollen, Benutzer), Kontaktdaten und Links, Bilder, Markenname, Rückkehrzeit und Rechtstexte.
 
 MG Maintenance Studio ersetzt die öffentliche Ansicht während Wartungsarbeiten durch eine eigene, anpassbare Seite. Besucher erhalten eine verständliche Mitteilung; berechtigte Personen können weiter an der Website arbeiten. Farben, Typografie, Logo, Kontaktmöglichkeiten und Rechtstexte werden im WordPress-Backend gepflegt.
 

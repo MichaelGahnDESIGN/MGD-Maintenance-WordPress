@@ -31,6 +31,11 @@ final class Settings {
 	}
 	public static function text( mixed $value ): string {
 		return is_scalar( $value ) ? (string) $value : ''; }
+	// Konfig Import (MGD Tools > Konfiguration) - gleiche Prüfung wie beim Speichern, null = ablehnen
+	public static function import_clean( array $values ): ?array {
+		$r = self::sanitize( array_replace( Schema::defaults(), $values ) );
+		return is_wp_error( $r ) ? null : $r;
+	}
 	/** Ungültige Werte verwerfen den gesamten Speichervorgang, statt Freigaben still zu verändern. */
 	public static function sanitize( array $input ): array|\WP_Error {
 		$result = Schema::defaults();

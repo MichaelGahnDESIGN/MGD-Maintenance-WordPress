@@ -82,7 +82,7 @@ $secret = ['ip_enabled' => true, 'ip_list' => '203.0.113.7', 'users' => 'all', '
 // Export hier
 $st = new Mem();
 $st->v = array_merge($defaults, $mine, $secret);
-$r = (new ConfigService($cat, $st, null, $clean))->export('wordpress', '2.5.9');
+$r = (new ConfigService($cat, $st, null, $clean))->export('wordpress', '2.5.10');
 check($r['skipped'] === [], 'nix übersprungen');
 foreach ($mine as $k => $v) {
     check(($r['file']['options'][$k] ?? null) === $v, 'im Export: ' . $k);
